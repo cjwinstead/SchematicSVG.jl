@@ -10,6 +10,8 @@ tikz_schematic
 @tikz_str
 Schematic
 to_svg
+to_png
+SchematicSVG.png_output
 layout
 ```
 

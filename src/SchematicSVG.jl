@@ -1,9 +1,10 @@
 """
     SchematicSVG
 
-Dependency-free schematic renderer for Jupyter. A schematic is a list of *placed*
-primitives (the same information a CircuiTikZ `\\draw ... to[R] ...` line carries),
-rendered as inline SVG so the drawing is stored inside the .ipynb itself.
+Schematic renderer for Jupyter. A schematic is a list of *placed* primitives (the same
+information a CircuiTikZ `\\draw ... to[R] ...` line carries), rendered as inline SVG so the
+drawing is stored inside the .ipynb itself, with a PNG copy for notebooks Jupyter doesn't
+trust.
 
 Coordinates are in CircuiTikZ units (y points up); the SVG backend flips y.
 """
@@ -12,7 +13,7 @@ module SchematicSVG
 # Opamp is not exported: Microelectronics.jl exports its own (use SchematicSVG.Opamp).
 export Pt, Bipole, Transistor, Wire, Ground, Dot, Supply, Port, NodeLabel, PinRef, Voltage, Current, Caption
 export Block, BlockPin, Gate
-export Schematic, pin, to_svg
+export Schematic, pin, to_svg, to_png
 export ascii_schematic, @schem_str
 export annotate, si
 export tikz_schematic, @tikz_str
@@ -22,6 +23,7 @@ export layout, label_nodes
 
 include("primitives.jl")   # geometry and placed primitives
 include("svg.jl")          # Schematic container, show method, SVG renderer
+include("png.jl")          # PNG copy for untrusted notebooks (librsvg)
 include("annotate.jl")     # element values/models and node annotations
 include("ascii.jl")        # ASCII-art front end
 include("tikz.jl")         # CircuiTikZ front end

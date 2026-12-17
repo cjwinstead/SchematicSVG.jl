@@ -68,6 +68,34 @@ bipoles(s::Schematic) = filter(x -> x isa Bipole, s.items)
         @test_throws ErrorException to_svg(Schematic([Bipole(:Z, Pt(0, 0), Pt(1, 0))]))
     end
 
+    @testset "PNG output" begin
+        s = Schematic([Bipole(:R, Pt(0, 0), Pt(2, 0), "R_1"), Ground(Pt(0, 0)), Port(Pt(2, 0), "out", :right)])
+        pngsize(b) = (ntoh(reinterpret(UInt32, b[17:20])[1]), ntoh(reinterpret(UInt32, b[21:24])[1]))
+        b = to_png(s)
+        @test b[1:8] == UInt8[0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]
+        # same pixel size as the SVG's width × height
+        m = match(r"width=\"([0-9.]+)\" height=\"([0-9.]+)\"", to_svg(s))
+        w, h = parse.(Float64, m.captures)
+        @test pngsize(b) == (ceil(Int, w), ceil(Int, h))
+        @test pngsize(to_png(s; scale=2)) == (ceil(Int, 2w), ceil(Int, 2h))
+        # the drawing is really there: not all one colour
+        @test length(unique(b)) > 50
+        # notebooks get it next to the SVG, unless it's turned off
+        @test showable(MIME("image/png"), s)
+        @test sprint(show, MIME("image/png"), s) == String(copy(b))
+        SchematicSVG.png_output(false)
+        @test !showable(MIME("image/png"), s)
+        @test showable(MIME("image/svg+xml"), s)
+        SchematicSVG.png_output(true; scale=1.5)
+        @test showable(MIME("image/png"), s)
+        @test pngsize(codeunits(sprint(show, MIME("image/png"), s))) == (ceil(Int, 1.5w), ceil(Int, 1.5h))
+        SchematicSVG.png_output(true; scale=1)
+        @test_throws ArgumentError SchematicSVG.png_output(true; scale=0)
+        # transparent background and the empty schematic still work
+        @test to_png(Schematic(s; background="none"))[1:4] == UInt8[0x89, 0x50, 0x4e, 0x47]
+        @test to_png(Schematic(SchematicSVG.Placed[]))[1:4] == UInt8[0x89, 0x50, 0x4e, 0x47]
+    end
+
     @testset "ASCII: polarity markers" begin
         b = only(bipoles(ascii_schematic("a--D1>--b")))
         @test b.kind == :D && b.a.x < b.b.x        # cathode (b) on the right

@@ -1,8 +1,9 @@
 # SchematicSVG.jl
 
-Circuit schematics for Jupyter notebooks, in pure Julia with no dependencies. A
-schematic renders as inline SVG, so the drawing is stored inside the `.ipynb` itself: no
-image files, no LaTeX, no external tools.
+Circuit schematics for Jupyter notebooks, in pure Julia. A schematic renders as inline
+SVG, so the drawing is stored inside the `.ipynb` itself: no image files, no LaTeX, no
+external tools. Each schematic also carries a PNG copy, so it still shows in notebooks
+Jupyter doesn't trust, such as assignments submitted by students.
 
 Schematics can also be turned back into circuits: SPICE text, subcircuits, or
 [Microelectronics.jl](https://github.com/cjwinstead/Microelectronics.jl) objects ready to
@@ -63,7 +64,23 @@ Schematic([
 ```
 
 A notebook cell (or documentation example) that ends in a `Schematic` displays the
-drawing; `to_svg` gives the SVG text for use elsewhere.
+drawing; `to_svg` gives the SVG text and `to_png` PNG bytes for use elsewhere
+(`write("figure.png", to_png(s; scale=2))`).
+
+### Notebooks from someone else
+
+Jupyter shows SVG output only in *trusted* notebooks: ones you ran yourself, or trusted
+explicitly. A notebook opened from someone else, such as a submitted assignment, is
+untrusted, and its SVG outputs don't appear until the cells are re-run. So each schematic
+is saved in the notebook twice, as SVG and as PNG (rasterized with librsvg): a trusted
+notebook shows the sharp SVG, and an untrusted one falls back to the PNG, with nothing
+re-run. Notebooks saved with versions before 0.14.1 hold only the SVG; for those, trust
+the notebook (`jupyter trust notebook.ipynb`, or *Trust Notebook* in JupyterLab's command
+palette) to see the figures without re-running anything.
+
+`SchematicSVG.png_output(false)` turns the PNG copy off (smaller notebooks);
+`SchematicSVG.png_output(true; scale=2)` makes it sharper, but also displays it twice as
+large where it is shown.
 
 ## What else it does
 

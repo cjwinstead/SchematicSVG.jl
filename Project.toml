@@ -3,6 +3,11 @@ uuid = "fe0f8afc-60ab-40bb-850f-aaaf3f1447e3"
 authors = ["Chris Winstead <chris.winstead@gmail.com>"]
 version = "0.14.1-DEV"
 
+[deps]
+Cairo_jll = "83423d85-b0ee-5818-9007-b63ccbeb887a"
+Glib_jll = "7746bdde-850d-59dc-9ae8-88ece973131d"
+Librsvg_jll = "925c91fb-5dd6-59dd-8e8c-345e74382d89"
+
 [weakdeps]
 Microelectronics = "7558d6fc-9aaf-4343-9ca4-2cb62773acb1"
 Unitful = "1986cc42-f94f-5a68-af5c-568840ba703d"
@@ -12,6 +17,9 @@ SchematicSVGMicroelectronicsExt = "Microelectronics"
 SchematicSVGUnitfulExt = "Unitful"
 
 [compat]
+Cairo_jll = "1"
+Glib_jll = "2"
+Librsvg_jll = "2.52"
 Microelectronics = "1"
 Unitful = "1"
 julia = "1.10"

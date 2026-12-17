@@ -11,6 +11,14 @@ Changes since v0.7.2.
 
 ### Added
 
+- **PNG copies for untrusted notebooks**: every schematic now also displays as
+  `image/png`, rasterized from its SVG with librsvg. Jupyter shows SVG output only in
+  trusted notebooks, so schematics in a notebook from someone else (a submitted
+  assignment) used to be missing until its cells were re-run; now an untrusted notebook
+  falls back to the PNG, while a trusted one still shows the SVG. `to_png(s; scale)` gives
+  the PNG bytes; `SchematicSVG.png_output(false)` turns the copy off and
+  `png_output(true; scale=2)` sets its resolution. New dependencies: `Librsvg_jll`,
+  `Cairo_jll`, `Glib_jll` (binary libraries, installed automatically).
 - **Logic gates**: IEEE symbols for `INV`, `BUF`, `AND`, `NAND`, `OR`, `NOR`, `XOR`,
   `XNOR` (any number of inputs) and the CMOS transmission gate `TG`, as the `Gate`
   primitive and as ASCII words (`NAND1`, `TG1`, …) whose inputs come from the wires

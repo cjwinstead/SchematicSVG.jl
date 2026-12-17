@@ -3,9 +3,10 @@
 [![Docs](https://img.shields.io/badge/docs-dev-blue.svg)](https://cjwinstead.github.io/SchematicSVG.jl/dev/)
 [![CI](https://github.com/cjwinstead/SchematicSVG.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/cjwinstead/SchematicSVG.jl/actions/workflows/CI.yml)
 
-Circuit schematics for Jupyter notebooks, in pure Julia with no dependencies. A
-schematic renders as inline SVG, so the drawing is stored inside the `.ipynb` itself: no
-image files, no LaTeX, no external tools.
+Circuit schematics for Jupyter notebooks, in pure Julia. A schematic renders as inline
+SVG, so the drawing is stored inside the `.ipynb` itself: no image files, no LaTeX, no
+external tools. Each schematic also carries a PNG copy, so it still shows in notebooks
+Jupyter doesn't trust, such as assignments submitted by students.
 
 Schematics can also be turned back into circuits: SPICE text, subcircuits, or
 [Microelectronics.jl](https://github.com/cjwinstead/Microelectronics.jl) objects ready to
