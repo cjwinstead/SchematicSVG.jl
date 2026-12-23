@@ -1,7 +1,7 @@
 name = "SchematicSVG"
 uuid = "fe0f8afc-60ab-40bb-850f-aaaf3f1447e3"
 authors = ["Chris Winstead <chris.winstead@gmail.com>"]
-version = "0.14.1-DEV"
+version = "0.15.0"
 
 [deps]
 Cairo_jll = "83423d85-b0ee-5818-9007-b63ccbeb887a"
