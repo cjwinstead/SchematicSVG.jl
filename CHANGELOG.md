@@ -11,6 +11,7 @@ Changes since v0.7.2.
 
 ### Added
 
+- **Microelectronics.jl 2** is supported, as well as version 1.
 - **PNG copies for untrusted notebooks**: every schematic now also displays as
   `image/png`, rasterized from its SVG with librsvg. Jupyter shows SVG output only in
   trusted notebooks, so schematics in a notebook from someone else (a submitted

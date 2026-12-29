@@ -32,7 +32,7 @@ using SchematicSVG, Microelectronics, Test
     @test ckt.sources isa Vector{Microelectronics.Element}
     @test ckt.components isa Vector{Microelectronics.Element}
     lines = Set(flat.(vcat(ckt.sources, ckt.components)))
-    @test "VDD vdd 0 dc 12" in lines
+    @test "VDD vdd 0 dc 12" in lines || "VDD vdd 0 DC 12" in lines   # version 2 writes DC
     @test "RB1 vdd vb 47000" in lines
     @test "RB2 vb 0 10000" in lines
     @test "Q1 n1 vb n4 Q2N3904" in lines
